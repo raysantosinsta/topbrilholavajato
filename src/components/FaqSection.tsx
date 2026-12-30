@@ -12,7 +12,7 @@ export function FaqSection() {
   return (
     <section
       id="duvidas"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 flex flex-col gap-3">
@@ -57,7 +57,7 @@ export function FaqSection() {
                   </button>
 
                   {isOpen && (
-                    <div id={`${item.id}-panel`} className="pb-5 pr-8">
+                    <div id={`${item.id}-panel`} className="pb-5 pr-2 sm:pr-8">
                       <p className="text-sm md:text-[15px] text-on-surface-variant leading-relaxed">
                         {item.answer}
                       </p>

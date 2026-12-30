@@ -54,6 +54,13 @@
     overflow-x: hidden;
   }
 
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+  }
+
   :focus-visible {
     outline: 2px solid #F3F5F7;
     outline-offset: 2px;

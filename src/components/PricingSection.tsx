@@ -56,7 +56,7 @@ export function PricingSection({
 
         {/* Interactive segmented filter */}
         <div
-          className="inline-flex items-center gap-1 p-1 bg-surface-container-low border border-outline-variant rounded-md self-start lg:self-auto overflow-x-auto max-w-full"
+          className="flex flex-wrap items-center gap-1 p-1 bg-surface-container-low border border-outline-variant rounded-md self-start lg:self-auto w-full sm:w-auto"
           role="tablist"
           aria-label="Filtrar por porte do veículo"
         >
@@ -69,7 +69,7 @@ export function PricingSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedSize(opt.value)}
-                className={`px-3 py-2 text-xs font-label rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 text-xs font-label rounded-sm transition-colors duration-150 whitespace-nowrap cursor-pointer flex-1 sm:flex-initial text-center ${
                   active
                     ? 'bg-primary text-on-primary font-medium'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
@@ -281,7 +281,7 @@ export function PricingSection({
       </div>
 
       {/* Footer summary note */}
-      <div className="mt-4 bg-surface-container-low border border-outline-variant rounded-md px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-4 bg-surface-container-low border border-outline-variant rounded-md px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-sm text-on-surface leading-relaxed">
           <strong className="font-bold">O que inclui:</strong>{' '}
           <span className="text-on-surface-variant">

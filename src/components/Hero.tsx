@@ -56,13 +56,13 @@ export function Hero({ onOpenQuote }: HeroProps) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 pt-10 pb-10 md:pt-24 md:pb-16">
         <div className="max-w-3xl flex flex-col gap-5 md:gap-6">
-          <div className="animate-fade-up flex items-center gap-3 text-[11px] sm:text-xs font-label tracking-wide text-on-surface/85">
-            <span className="w-6 h-px bg-on-surface-variant/80 shrink-0" aria-hidden="true" />
-            <span className="truncate">
-              {STUDIO_INFO.fullName}
-              <span className="mx-2 text-outline" aria-hidden="true">·</span>
-              {STUDIO_INFO.tagline}
-              <span className="mx-2 text-outline hidden sm:inline" aria-hidden="true">·</span>
+          <div className="animate-fade-up flex items-center gap-3 text-[11px] sm:text-xs font-label tracking-wide text-on-surface/85 min-w-0">
+            <span className="w-5 sm:w-6 h-px bg-on-surface-variant/80 shrink-0" aria-hidden="true" />
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
+              <span>{STUDIO_INFO.fullName}</span>
+              <span className="text-outline" aria-hidden="true">·</span>
+              <span>{STUDIO_INFO.tagline}</span>
+              <span className="text-outline hidden sm:inline" aria-hidden="true">·</span>
               <span className="hidden sm:inline">{STUDIO_INFO.city}</span>
             </span>
           </div>
@@ -85,15 +85,15 @@ export function Hero({ onOpenQuote }: HeroProps) {
             polimento automotivo, cristalização, vitrificação e limpeza técnica de motor e chassi.
           </p>
 
-          <div className="animate-fade-up animate-delay-300 flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2 max-w-xl">
+          <div className="animate-fade-up animate-delay-300 flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2 max-w-xl w-full">
             <button
               type="button"
               onClick={onOpenQuote}
-              className="group btn-metallic-chamfer chamfer-clip w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 font-headline text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.1em] cursor-pointer whitespace-nowrap min-h-[52px]"
+              className="group btn-metallic-chamfer chamfer-clip w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-3.5 sm:py-4 font-headline text-[11px] sm:text-[13px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.1em] cursor-pointer text-center min-h-[48px] sm:min-h-[52px]"
             >
               <span>Monte seu orçamento</span>
               <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </button>
@@ -102,11 +102,11 @@ export function Hero({ onOpenQuote }: HeroProps) {
               href={buildWhatsAppUrl('Olá! Gostaria de falar com a Top Brilho Lava Jato.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="group btn-whatsapp-chamfer-border chamfer-clip w-full sm:w-auto inline-flex min-h-[52px]"
+              className="group btn-whatsapp-chamfer-border chamfer-clip w-full sm:w-auto inline-flex min-h-[48px] sm:min-h-[52px]"
             >
-              <span className="btn-whatsapp-chamfer-inner chamfer-clip w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 font-headline text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.1em] whitespace-nowrap">
+              <span className="btn-whatsapp-chamfer-inner chamfer-clip w-full inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 sm:py-3.5 font-headline text-[11px] sm:text-[13px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-center">
                 <MessageCircle
-                  className="w-4 h-4 text-secondary transition-transform duration-200 group-hover:scale-110"
+                  className="w-4 h-4 shrink-0 text-secondary transition-transform duration-200 group-hover:scale-110"
                   aria-hidden="true"
                 />
                 <span>Falar no WhatsApp</span>

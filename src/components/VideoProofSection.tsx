@@ -5,7 +5,7 @@ export function VideoProofSection() {
   return (
     <section
       id="videos"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div className="flex flex-col gap-3">
@@ -27,7 +27,7 @@ export function VideoProofSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
         {VIDEO_PROOFS.map((item) => (
           <article
             key={item.id}

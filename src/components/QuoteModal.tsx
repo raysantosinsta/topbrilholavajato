@@ -77,9 +77,9 @@ export function QuoteModal({
       }}
       aria-labelledby="quote-modal-title"
       aria-describedby="quote-modal-desc"
-      className="quote-modal bg-surface-container-low text-on-surface border border-outline-variant rounded-lg p-0 max-w-2xl w-[calc(100%-2rem)] m-auto max-h-[90vh] overflow-y-auto"
+      className="quote-modal bg-surface-container-low text-on-surface border border-outline-variant rounded-lg p-0 max-w-2xl w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] m-auto max-h-[90vh] overflow-y-auto"
     >
-      <div className="p-6 md:p-7">
+      <div className="p-4 sm:p-6 md:p-7">
         {/* Header */}
         <header className="flex items-start justify-between gap-4 pb-5 border-b border-outline-variant">
           <div>
@@ -152,7 +152,7 @@ export function QuoteModal({
                     key={size}
                     type="button"
                     onClick={() => setPorte(size)}
-                    className={`px-3.5 py-2 rounded-sm border text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-2 rounded-sm border text-xs sm:text-sm transition-colors duration-150 cursor-pointer text-left ${
                       active
                         ? 'bg-primary text-on-primary border-primary font-bold'
                         : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline'
@@ -178,7 +178,7 @@ export function QuoteModal({
                     key={tipo}
                     type="button"
                     onClick={() => onChange({ ...formState, estado: tipo })}
-                    className={`px-3.5 py-2 rounded-sm border text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-2 rounded-sm border text-xs sm:text-sm transition-colors duration-150 cursor-pointer text-left ${
                       active
                         ? 'bg-primary text-on-primary border-primary font-bold'
                         : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline'
@@ -194,7 +194,7 @@ export function QuoteModal({
                   onChange({ ...formState, isEvOrHybrid: !formState.isEvOrHybrid })
                 }
                 aria-pressed={formState.isEvOrHybrid}
-                className={`px-3.5 py-2 rounded-sm border text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2 rounded-sm border text-xs sm:text-sm transition-colors duration-150 cursor-pointer text-left ${
                   formState.isEvOrHybrid
                     ? 'bg-primary text-on-primary border-primary font-bold'
                     : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline'
@@ -219,7 +219,7 @@ export function QuoteModal({
                     type="button"
                     onClick={() => toggleService(opt.value)}
                     aria-pressed={active}
-                    className={`px-3 py-1.5 rounded-sm border text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-sm border text-xs sm:text-sm transition-colors duration-150 cursor-pointer text-left leading-snug ${
                       active
                         ? 'bg-primary text-on-primary border-primary font-bold'
                         : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline'
@@ -293,7 +293,7 @@ export function QuoteModal({
                   )}
                 </button>
               </div>
-              <pre className="whitespace-pre-wrap font-label text-xs text-on-surface/90 bg-surface-container-lowest border border-outline-variant rounded-sm p-3 leading-relaxed">
+              <pre className="whitespace-pre-wrap break-words font-label text-xs text-on-surface/90 bg-surface-container-lowest border border-outline-variant rounded-sm p-3 leading-relaxed overflow-x-auto">
                 {message}
               </pre>
             </div>

@@ -26,7 +26,7 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
   return (
     <section
       id="resultados"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div className="flex flex-col gap-3">
@@ -51,7 +51,7 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
               <Star key={idx} className="w-3.5 h-3.5 fill-current" />
             ))}
           </span>
-          <span className="font-label text-xs text-on-surface whitespace-nowrap">
+          <span className="font-label text-xs text-on-surface sm:whitespace-nowrap">
             5,0 · Avaliações de clientes
           </span>
         </a>
@@ -62,9 +62,9 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
         {CLIENT_REVIEWS.map((review) => (
           <article
             key={review.author}
-            className="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-4"
+            className="bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div
                 className="flex items-center gap-0.5 text-tertiary"
                 aria-label="5 de 5 estrelas"
@@ -209,7 +209,7 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
                   setActivePhoto(null);
                   onSelectService(svc);
                 }}
-                className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-headline text-xs font-bold uppercase tracking-wider hover:bg-on-primary-container transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-headline text-xs font-bold uppercase tracking-wider hover:bg-on-primary-container transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Agendar</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -66,7 +66,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
         </div>
 
         <figure className="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col">
-          <div className="relative aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[280px] overflow-hidden">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[240px] sm:min-h-[280px] overflow-hidden">
             <StudioImage
               src={STUDIO_IMAGES.processFoamWash}
               alt="SUV coberto de espuma neutra durante pré-lavagem técnica"
@@ -74,14 +74,14 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
               className="w-full h-full object-cover object-center"
             />
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface/90 via-surface/35 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 sm:h-1/2 bg-gradient-to-t from-surface/95 via-surface/50 to-transparent"
               aria-hidden="true"
             />
-            <figcaption className="absolute bottom-0 inset-x-0 p-6 flex flex-col gap-1">
-              <span className="font-label text-xs text-on-surface/80">
+            <figcaption className="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex flex-col gap-1">
+              <span className="font-label text-[11px] sm:text-xs text-on-surface/80">
                 Pré-lavagem técnica · Shampoo neutro
               </span>
-              <p className="font-headline text-lg md:text-xl font-bold text-on-surface max-w-lg">
+              <p className="font-headline text-base sm:text-lg md:text-xl font-bold text-on-surface max-w-lg leading-snug">
                 Espuma densa que solta a sujeira antes do toque na pintura.
               </p>
             </figcaption>
@@ -90,26 +90,26 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
       </div>
 
       {/* EV / Hybrids / HR Callout Band */}
-      <div className="mt-10 bg-surface-container-low border border-outline-variant rounded-md p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div className="mt-8 sm:mt-10 bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
         <div className="max-w-2xl flex flex-col gap-3">
           <div className="flex items-center gap-3 text-xs font-label tracking-wide text-on-surface-variant">
             <span className="w-5 h-px bg-on-surface-variant/70 shrink-0" aria-hidden="true" />
             <span>Elétricos, híbridos e utilitários HR</span>
           </div>
           <h3
-            className="font-headline font-extrabold text-on-surface tracking-tight leading-tight text-2xl md:text-3xl"
+            className="font-headline font-extrabold text-on-surface tracking-tight leading-tight text-xl sm:text-2xl md:text-3xl"
             style={{ textWrap: 'balance' }}
           >
             Cuidado específico para{' '}
             <span className="text-on-surface-variant">cada motorização.</span>
           </h3>
-          <p className="text-base text-on-surface-variant leading-relaxed text-pretty">
+          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed text-pretty">
             De veículos híbridos e elétricos a caminhonetes e utilitários HR, aplicamos
             técnicas seguras na lavagem de motor, chassi e proteção da pintura.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
           <a
             href="#duvidas"
             className="inline-flex items-center justify-center px-5 py-3 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-headline text-xs font-bold uppercase tracking-wider hover:bg-surface-container-high transition-colors duration-150 whitespace-nowrap"
@@ -122,7 +122,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-primary text-on-primary font-headline text-xs font-bold uppercase tracking-wider hover:bg-on-primary-container transition-colors duration-150 whitespace-nowrap cursor-pointer"
           >
             <span>Agendar avaliação</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
       </div>
