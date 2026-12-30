@@ -48,7 +48,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
           {DIFFERENTIAL_STEPS.map((step) => (
             <div
               key={step.number}
-              className="bg-surface-container-low border border-outline-variant rounded-md p-5 flex items-start gap-4"
+              className="glass-card glass-card-interactive rounded-md p-5 flex items-start gap-4"
             >
               <span className="font-label text-sm text-on-surface-variant shrink-0 pt-0.5 tabular-nums">
                 {step.number}.
@@ -65,7 +65,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
           ))}
         </div>
 
-        <figure className="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <figure className="lg:col-span-7 glass-card rounded-md overflow-hidden flex flex-col">
           <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[240px] sm:min-h-[280px] overflow-hidden">
             <StudioImage
               src={STUDIO_IMAGES.processFoamWash}
@@ -90,7 +90,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
       </div>
 
       {/* EV / Hybrids / HR Callout Band */}
-      <div className="mt-8 sm:mt-10 bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+      <div className="mt-8 sm:mt-10 glass-card rounded-md p-5 sm:p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
         <div className="max-w-2xl flex flex-col gap-3">
           <div className="flex items-center gap-3 text-xs font-label tracking-wide text-on-surface-variant">
             <span className="w-5 h-px bg-on-surface-variant/70 shrink-0" aria-hidden="true" />

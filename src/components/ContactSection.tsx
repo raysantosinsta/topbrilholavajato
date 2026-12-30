@@ -139,17 +139,16 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
 
           {/* Interactive Google Maps Card */}
           <div className="lg:col-span-6 w-full min-w-0 flex">
-            <div className="group bg-surface-container-low border border-outline-variant hover:border-outline rounded-md w-full min-w-0 overflow-hidden flex flex-col justify-between transition-colors duration-150">
-              <div className="relative w-full h-[280px] sm:h-[320px] lg:h-[340px] bg-surface-container">
+            <div className="group border border-outline-variant hover:border-outline rounded-md w-full min-w-0 flex flex-col justify-between transition-colors duration-150 bg-surface-container-low/80">
+              <div className="relative w-full h-[280px] sm:h-[320px] lg:h-[340px] bg-surface-container rounded-t-md">
                 <iframe
                   title={`Mapa — ${STUDIO_INFO.address}`}
                   src="https://maps.google.com/maps?q=Rua+Tenente+Moacir+Matos,+815,+Montese,+Fortaleza+-+CE&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
-                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   style={{ width: '100%', height: '100%', border: 0 }}
-                  className="block w-full h-full border-0"
+                  className="block w-full h-full border-0 rounded-t-md"
                 />
                 <a
                   href={STUDIO_INFO.mapsUrl}
@@ -167,7 +166,7 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
                 href={STUDIO_INFO.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-surface-container-low hover:bg-surface-container border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors duration-150"
+                className="glass-card border-0 border-t border-outline-variant rounded-b-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors duration-150"
               >
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="font-headline text-sm font-bold text-on-surface leading-snug">

@@ -31,7 +31,7 @@ export function VideoProofSection() {
         {VIDEO_PROOFS.map((item) => (
           <article
             key={item.id}
-            className="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col"
+            className="glass-card glass-card-interactive rounded-md overflow-hidden flex flex-col"
           >
             <div className="relative aspect-[4/5] w-full bg-surface-container overflow-hidden border-b border-outline-variant">
               {item.videoSrc ? (

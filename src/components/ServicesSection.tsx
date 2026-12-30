@@ -41,10 +41,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               key={service.id}
               type="button"
               onClick={() => onSelectService(service.quoteService)}
-              className={`text-left group rounded-md p-5 sm:p-6 flex flex-col justify-between gap-4 border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer min-w-0 ${
+              className={`text-left group rounded-md p-5 sm:p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 cursor-pointer min-w-0 ${
                 isCta
-                  ? 'bg-surface-container border-outline hover:bg-surface-container-high hover:border-primary'
-                  : 'bg-surface-container-low border-outline-variant hover:bg-surface-container hover:border-outline'
+                  ? 'glass-card glass-card-interactive border-outline/70'
+                  : 'glass-card glass-card-interactive'
               }`}
             >
               <div className="flex items-start justify-between gap-3 w-full min-w-0">

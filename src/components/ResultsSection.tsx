@@ -44,7 +44,7 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
 
         <a
           href="#contato"
-          className="inline-flex items-center gap-2.5 bg-surface-container-low border border-outline-variant rounded-sm px-4 py-2.5 hover:bg-surface-container transition-colors duration-150 self-start md:self-auto"
+          className="glass-card glass-card-interactive inline-flex items-center gap-2.5 rounded-sm px-4 py-2.5 self-start md:self-auto"
         >
           <span className="flex items-center gap-0.5 text-tertiary" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, idx) => (
@@ -62,7 +62,7 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
         {CLIENT_REVIEWS.map((review) => (
           <article
             key={review.author}
-            className="bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
+            className="glass-card rounded-md p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div
@@ -96,7 +96,7 @@ export function ResultsSection({ onSelectService }: ResultsSectionProps) {
         {RESULT_GALLERY.map((item) => (
           <figure
             key={item.id}
-            className="group bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-outline transition-colors duration-150"
+            className="group glass-card glass-card-interactive rounded-md overflow-hidden flex flex-col"
           >
             <button
               type="button"

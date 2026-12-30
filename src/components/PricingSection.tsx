@@ -87,7 +87,7 @@ export function PricingSection({
         {visibleRows.map((row) => (
           <article
             key={row.size}
-            className="bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-4"
+            className="glass-card rounded-md p-5 flex flex-col gap-4"
           >
             <div className="pb-3 border-b border-outline-variant">
               <h3 className="font-headline text-base font-bold text-on-surface">
@@ -156,7 +156,7 @@ export function PricingSection({
       </div>
 
       {/* Desktop/Tablet Pricing Matrix Table */}
-      <div className="hidden md:block w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
+      <div className="hidden md:block w-full overflow-x-auto glass-card rounded-md">
         <table className="w-full text-left border-collapse min-w-[680px]">
           <thead>
             <tr className="border-b border-outline-variant bg-surface-container">
@@ -281,7 +281,7 @@ export function PricingSection({
       </div>
 
       {/* Footer summary note */}
-      <div className="mt-4 bg-surface-container-low border border-outline-variant rounded-md px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-4 glass-card rounded-md px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-sm text-on-surface leading-relaxed">
           <strong className="font-bold">O que inclui:</strong>{' '}
           <span className="text-on-surface-variant">

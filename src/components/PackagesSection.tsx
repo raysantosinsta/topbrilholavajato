@@ -40,10 +40,10 @@ export function PackagesSection({ onSelectService }: PackagesSectionProps) {
           return (
             <article
               key={pkg.number}
-              className={`rounded-md p-5 sm:p-6 flex flex-col justify-between gap-6 border transition-all duration-200 hover:-translate-y-0.5 ${
+              className={`rounded-md p-5 sm:p-6 flex flex-col justify-between gap-6 hover:-translate-y-0.5 ${
                 isGold
-                  ? 'bg-surface-container border-tertiary/45 hover:border-tertiary/80'
-                  : 'bg-surface-container-low border-outline-variant hover:border-outline'
+                  ? 'glass-card-gold'
+                  : 'glass-card glass-card-interactive'
               }`}
             >
               <div className="flex flex-col gap-4">

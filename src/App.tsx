@@ -82,7 +82,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface flex flex-col">
+    <div className="min-h-screen bg-surface text-on-surface flex flex-col relative isolate">
+      <div
+        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_28%,rgba(155,161,172,0.06),transparent_42%),radial-gradient(circle_at_82%_68%,rgba(255,185,95,0.045),transparent_45%)]"
+        aria-hidden="true"
+      />
       <Header onOpenQuote={handleOpenQuote} />
 
       <main className="flex-1">
