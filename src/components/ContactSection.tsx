@@ -137,48 +137,52 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Clickable Google Maps Card */}
-          <div className="lg:col-span-6 flex">
-            <a
-              href={STUDIO_INFO.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Abrir localização da ${STUDIO_INFO.fullName} no Google Maps`}
-              className="group relative bg-surface-container-low border border-outline-variant hover:border-outline rounded-md w-full min-h-[300px] sm:min-h-[360px] overflow-hidden flex flex-col justify-between transition-colors duration-150"
-            >
-              <div className="relative flex-1 w-full min-h-[220px] sm:min-h-[280px] bg-surface-container">
+          {/* Interactive Google Maps Card */}
+          <div className="lg:col-span-6 w-full min-w-0 flex">
+            <div className="group bg-surface-container-low border border-outline-variant hover:border-outline rounded-md w-full min-w-0 overflow-hidden flex flex-col justify-between transition-colors duration-150">
+              <div className="relative w-full h-[280px] sm:h-[320px] lg:h-[340px] bg-surface-container">
                 <iframe
                   title={`Mapa — ${STUDIO_INFO.address}`}
                   src="https://maps.google.com/maps?q=Rua+Tenente+Moacir+Matos,+815,+Montese,+Fortaleza+-+CE&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="100%"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0 w-full h-full border-0 pointer-events-none grayscale-[25%] contrast-[1.05]"
+                  style={{ width: '100%', height: '100%', border: 0 }}
+                  className="block w-full h-full border-0"
                 />
-                <div
-                  className="absolute inset-0 bg-surface/10 group-hover:bg-surface/0 transition-colors duration-150 pointer-events-none"
-                  aria-hidden="true"
-                />
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-surface/90 border border-outline-variant px-2.5 py-1 rounded-sm font-label text-[11px] font-medium text-on-surface">
-                  <MapPin className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                <a
+                  href={STUDIO_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Abrir localização da ${STUDIO_INFO.fullName} no Google Maps`}
+                  className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-surface/90 hover:bg-surface border border-outline-variant px-2.5 py-1.5 rounded-sm font-label text-[11px] font-medium text-on-surface transition-colors shadow-sm"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
                   <span>Montese · Fortaleza/CE</span>
-                </span>
+                </a>
               </div>
 
-              <div className="p-4 bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <a
+                href={STUDIO_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 bg-surface-container-low hover:bg-surface-container border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors duration-150"
+              >
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="font-headline text-sm font-bold text-on-surface leading-snug">
                     {STUDIO_INFO.address}
                   </span>
                   <span className="text-xs text-on-surface-variant">
-                    Clique no mapa para abrir a rota no Google Maps
+                    Clique para abrir a rota no Google Maps
                   </span>
                 </div>
                 <span className="inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary px-3.5 py-2 rounded-sm font-headline text-[11px] font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto group-hover:bg-on-primary-container transition-colors">
                   <span>Abrir mapa</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-              </div>
-            </a>
+              </a>
+            </div>
           </div>
         </div>
       </section>
