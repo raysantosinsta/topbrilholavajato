@@ -5,6 +5,7 @@ import {
   Check,
   Clock,
   Copy,
+  ExternalLink,
   MapPin,
   MessageCircle,
   Phone,
@@ -16,7 +17,6 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ onOpenQuote }: ContactSectionProps) {
-  const [infoRevealed, setInfoRevealed] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleCopyPhone = async () => {
@@ -137,44 +137,48 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Interactive Service Info Card */}
+          {/* Clickable Google Maps Card */}
           <div className="lg:col-span-6 flex">
-            <div className="bg-surface-container-low border border-outline-variant rounded-md w-full min-h-[340px] p-8 flex flex-col items-center justify-center text-center gap-5">
-              <div className="w-12 h-12 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface">
-                <MapPin className="w-6 h-6" aria-hidden="true" />
+            <a
+              href={STUDIO_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Abrir localização da ${STUDIO_INFO.fullName} no Google Maps`}
+              className="group relative bg-surface-container-low border border-outline-variant hover:border-outline rounded-md w-full min-h-[360px] overflow-hidden flex flex-col justify-between transition-colors duration-150"
+            >
+              <div className="relative flex-1 w-full min-h-[280px] bg-surface-container">
+                <iframe
+                  title={`Mapa — ${STUDIO_INFO.address}`}
+                  src="https://maps.google.com/maps?q=Rua+Tenente+Moacir+Matos,+815,+Montese,+Fortaleza+-+CE&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 w-full h-full border-0 pointer-events-none grayscale-[25%] contrast-[1.05]"
+                />
+                <div
+                  className="absolute inset-0 bg-surface/10 group-hover:bg-surface/0 transition-colors duration-150 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-surface/90 border border-outline-variant px-2.5 py-1 rounded-sm font-label text-[11px] font-medium text-on-surface">
+                  <MapPin className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                  <span>Montese · Fortaleza/CE</span>
+                </span>
               </div>
 
-              {!infoRevealed ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setInfoRevealed(true)}
-                    className="inline-flex items-center gap-2 bg-surface-container border border-outline-variant text-on-surface px-5 py-2.5 rounded-sm font-headline text-xs font-bold uppercase tracking-wider hover:bg-surface-container-high hover:border-outline transition-colors duration-150 cursor-pointer"
-                  >
-                    <span>Ver informações de atendimento</span>
-                  </button>
-                  <p className="text-sm text-on-surface-variant max-w-xs leading-relaxed">
-                    Clique para confirmar os horários e canais de atendimento da Top Brilho.
-                  </p>
-                </>
-              ) : (
-                <div className="w-full max-w-md pt-4 border-t border-outline-variant text-left flex flex-col gap-3">
-                  <div className="flex items-center gap-2 text-secondary text-xs font-label font-medium">
-                    <Check className="w-4 h-4" aria-hidden="true" />
-                    <span>Atendimento confirmado</span>
-                  </div>
-                  <p className="text-sm text-on-surface leading-relaxed">
-                    {STUDIO_INFO.fullName} — {STUDIO_INFO.address} ({STUDIO_INFO.city}).
-                    Agendamentos via WhatsApp{' '}
-                    <span className="tabular-nums font-medium">{STUDIO_INFO.phoneDisplay}</span>.
-                  </p>
-                  <div className="text-xs font-label text-on-surface-variant pt-2 border-t border-outline-variant flex flex-wrap justify-between gap-2">
-                    <span>{STUDIO_INFO.hoursShort}</span>
-                    <span>Motos · Carros · Utilitários HR</span>
-                  </div>
+              <div className="p-4 bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-4">
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-headline text-sm font-bold text-on-surface truncate">
+                    {STUDIO_INFO.address}
+                  </span>
+                  <span className="text-xs text-on-surface-variant">
+                    Clique no mapa para abrir a rota no Google Maps
+                  </span>
                 </div>
-              )}
-            </div>
+                <span className="inline-flex items-center gap-1.5 bg-primary text-on-primary px-3.5 py-2 rounded-sm font-headline text-[11px] font-bold uppercase tracking-wider shrink-0 group-hover:bg-on-primary-container transition-colors">
+                  <span>Abrir mapa</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
           </div>
         </div>
       </section>

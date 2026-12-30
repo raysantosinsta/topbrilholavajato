@@ -212,7 +212,7 @@ export function PricingSection({
         <p className="text-sm text-on-surface leading-relaxed">
           <strong className="font-bold">O que inclui:</strong>{' '}
           <span className="text-on-surface-variant">
-            Express (externa, aspiração e cera) · Premium (completa, interna, cera e chassi) · Gold (completa, chassi, motor e cera premium).
+            Express (lavagem, aspiração e cera de carnaúba) · Premium (lavagem, aspiração, limpeza interna, cera de carnaúba, lavagem de chassi e lubrificação) · Gold (serviços da Premium + lavagem do motor).
           </span>
         </p>
         <button

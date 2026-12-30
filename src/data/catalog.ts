@@ -1,13 +1,20 @@
 import logoImg from '../assets/images/logo.jpg';
+import video1Src from '../assets/video/video1.mp4';
+import video2Src from '../assets/video/video2.mp4';
+import video3Src from '../assets/video/video3.mp4';
 
 export const STUDIO_INFO = {
-  brandName: 'Top Brilho',
+  brandName: 'TopBrilho',
   fullName: 'Top Brilho Lava Jato',
   tagline: 'Estética Automotiva',
   address: 'Rua Tenente Moacir Matos, 815 — Montese',
   city: 'Montese, Fortaleza — CE',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Rua+Tenente+Moacir+Matos,+815,+Montese,+Fortaleza+-+CE',
   phoneDisplay: '(85) 99678-5956',
   phoneDigits: '5585996785956',
+  secondaryPhoneDisplay: '(85) 98530-1365',
+  secondaryPhoneDigits: '5585985301365',
   hoursSummary: 'Segunda a sábado: 7h às 17h30 · Domingos e feriados: 7h às 12h',
   hoursShort: 'Seg a sáb 7h–17h30 · Dom e feriados 7h–12h',
 } as const;
@@ -140,21 +147,22 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   {
     id: 'lavagem-express',
     title: 'Lavagem Express',
-    description: 'Lavagem externa, aspiração e cera de carnaúba.',
+    description: 'Lavagem + aspiração + cera de carnaúba (Moto: lavagem completa + cera de carnaúba).',
     meta: 'A partir de R$ 24,99',
     quoteService: 'Lavagem Express',
   },
   {
     id: 'lavagem-premium',
     title: 'Lavagem Premium',
-    description: 'Lavagem completa, limpeza interna, cera e chassi.',
+    description:
+      'Lavagem + aspiração + limpeza interna + cera de carnaúba + lavagem de chassi + lubrificação.',
     meta: 'A partir de R$ 74,99',
     quoteService: 'Lavagem Premium',
   },
   {
     id: 'lavagem-gold',
     title: 'Lavagem Gold',
-    description: 'Limpeza completa, chassi, motor, cera premium e acabamento profissional.',
+    description: 'Serviços da Premium + lavagem do motor.',
     meta: 'A partir de R$ 79,99',
     quoteService: 'Lavagem Gold',
   },
@@ -258,7 +266,7 @@ export const OFFICIAL_PRICE_TABLE: PriceRow[] = [
     label: 'Moto',
     examples: 'Street, scooter e trail',
     express: 24.99,
-    expressNote: 'Lavagem completa + cera de carnaúba.',
+    expressNote: 'Lavagem completa + aplicação de cera de carnaúba.',
     premium: null,
     gold: null,
   },
@@ -293,7 +301,8 @@ export const OFFICIAL_PRICE_TABLE: PriceRow[] = [
     express: null,
     premium: null,
     gold: 139.99,
-    goldNote: 'Lavagem + aspiração + limpeza interna + cera + chassi + motor.',
+    goldNote:
+      'Lavagem + aspiração + limpeza interna + cera de carnaúba + lavagem de chassi + lavagem de motor.',
   },
 ];
 
@@ -303,48 +312,48 @@ export const PACKAGE_LINES: PackageLine[] = [
     eyebrow: 'Lavagem Express',
     title: 'Agilidade no dia a dia',
     description:
-      'Lavagem externa completa, aspiração interna e aplicação de cera de carnaúba para manter o brilho em dia.',
+      'Lavagem + aspiração + cera de carnaúba. Para motos: lavagem completa + aplicação de cera de carnaúba.',
     startingPrice: 'A partir de R$ 24,99',
     ctaLabel: 'Agendar Express',
     quoteService: 'Lavagem Express',
     includes: [
-      'Lavagem externa com shampoo neutro',
-      'Aspiração interna completa',
+      'Lavagem completa',
+      'Aspiração interna (carros)',
       'Aplicação de cera de carnaúba',
-      'Acabamento nos pneus e vidros',
+      'Moto R$ 24,99 · Peq. R$ 39,99 · Méd. R$ 49,99 · Gr. R$ 69,99',
     ],
   },
   {
     number: '02',
     eyebrow: 'Lavagem Premium',
-    title: 'Completa por dentro e por fora',
+    title: 'Completa com chassi e lubrificação',
     description:
-      'Lavagem completa, limpeza interna detalhada, aplicação de cera protetora e lavagem de chassi.',
+      'Lavagem + aspiração + limpeza interna + cera de carnaúba + lavagem de chassi + lubrificação.',
     startingPrice: 'A partir de R$ 74,99',
     ctaLabel: 'Agendar Premium',
     quoteService: 'Lavagem Premium',
     includes: [
-      'Tudo incluso na Lavagem Express',
-      'Limpeza interna detalhada',
-      'Lavagem de chassi e caixas de roda',
-      'Cera protetora de alto brilho',
+      'Lavagem + aspiração + limpeza interna',
+      'Aplicação de cera de carnaúba',
+      'Lavagem de chassi',
+      'Lubrificação · Peq. R$ 74,99 · Méd. R$ 84,99 · Gr. R$ 129,99',
     ],
   },
   {
     number: '03',
     eyebrow: 'Lavagem Gold',
-    title: 'Chassi, motor e cera premium',
+    title: 'Serviços da Premium + motor',
     description:
-      'Limpeza completa, lavagem de chassi, limpeza técnica de motor, cera premium e acabamento profissional.',
+      'Todos os serviços da Lavagem Premium somados à lavagem técnica do motor. Disponível também para HR.',
     startingPrice: 'A partir de R$ 79,99',
     ctaLabel: 'Agendar Gold',
     quoteService: 'Lavagem Gold',
     accent: 'gold',
     includes: [
-      'Tudo incluso na Lavagem Premium',
-      'Limpeza técnica do cofre do motor',
-      'Cera premium de maior durabilidade',
-      'Acabamento fino em plásticos e rodas',
+      'Todos os itens da Lavagem Premium',
+      'Lavagem do motor',
+      'Cera de carnaúba, chassi e lubrificação',
+      'Peq. R$ 79,99 · Méd. R$ 94,99 · Gr. e HR R$ 139,99',
     ],
   },
   {
@@ -446,21 +455,21 @@ export const VIDEO_PROOFS: VideoProofItem[] = [
     tag: 'Lavagem Gold',
     title: 'Antes e depois completo',
     description: 'Bastidores da lavagem detalhada, chassi, motor e acabamento final.',
-    videoSrc: '',
+    videoSrc: video1Src,
   },
   {
     id: 'video-polimento',
     tag: 'Polimento & Brilho',
     title: 'Correção e vitrificação',
     description: 'Resultado real da pintura sob iluminação de inspeção.',
-    videoSrc: '',
+    videoSrc: video2Src,
   },
   {
     id: 'video-higienizacao',
     tag: 'Higienização',
     title: 'Interior renovado',
     description: 'Limpeza profunda de bancos, couro e sistema de ar-condicionado.',
-    videoSrc: '',
+    videoSrc: video3Src,
   },
 ];
 
@@ -492,7 +501,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-diferenca',
     question: 'Qual a diferença entre Lavagem Express, Premium e Gold?',
     answer:
-      'A Express inclui lavagem externa, aspiração e cera de carnaúba. A Premium soma limpeza interna detalhada e lavagem de chassi. A Gold é a mais completa: inclui chassi, limpeza técnica de motor, cera premium e acabamento profissional.',
+      'A Express inclui lavagem, aspiração e cera de carnaúba (para motos: lavagem completa + cera de carnaúba). A Premium inclui lavagem, aspiração, limpeza interna, cera de carnaúba, lavagem de chassi e lubrificação. A Gold reúne todos os serviços da Premium + lavagem do motor.',
   },
   {
     id: 'faq-agendar',
@@ -504,7 +513,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-motos-hr',
     question: 'Vocês atendem motos e utilitários HR?',
     answer:
-      'Sim! Temos Lavagem Express para Moto (R$ 24,99 com cera de carnaúba) e Lavagem Gold específica para HR (R$ 139,99 com aspiração, limpeza interna, cera, chassi e motor).',
+      'Sim! Temos Lavagem Express para Moto (R$ 24,99 com lavagem completa + aplicação de cera de carnaúba) e Lavagem Gold específica para HR (R$ 139,99 com lavagem, aspiração, limpeza interna, cera de carnaúba, lavagem de chassi e lavagem de motor).',
   },
   {
     id: 'faq-cristalizacao-vitrificacao',

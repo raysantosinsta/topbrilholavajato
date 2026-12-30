@@ -114,6 +114,14 @@ export function Footer() {
             >
               {STUDIO_INFO.phoneDisplay}
             </a>
+            <a
+              href={`https://wa.me/${STUDIO_INFO.secondaryPhoneDigits}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-on-surface tabular-nums hover:underline underline-offset-4 self-start"
+            >
+              {STUDIO_INFO.secondaryPhoneDisplay}
+            </a>
             <span className="font-label text-xs text-on-surface-variant pt-1">
               {STUDIO_INFO.hoursShort}
             </span>
