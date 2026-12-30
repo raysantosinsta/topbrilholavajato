@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #F3F5F7;
+  --color-on-primary: #07080A;
+  --color-primary-container: #1A1D24;
+  --color-on-primary-container: #E0E2EC;
+
+  --color-secondary: #25D366;
+  --color-on-secondary: #002109;
+  --color-secondary-container: #0B3318;
+  --color-on-secondary-container: #C5FFC9;
+
+  --color-tertiary: #FFB95F;
+  --color-on-tertiary: #2A1700;
+  --color-tertiary-container: #2C1900;
+  --color-on-tertiary-container: #FFDDB8;
+
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+
+  --color-surface: #07080A;
+  --color-surface-dim: #07080A;
+  --color-surface-container-lowest: #0B0D10;
+  --color-surface-container-low: #0F1115;
+  --color-surface-container: #16191F;
+  --color-surface-container-high: #1E222A;
+  --color-surface-container-highest: #282C35;
+
+  --color-on-surface: #F3F5F7;
+  --color-on-surface-variant: #9BA1AC;
+  --color-outline: #5C6370;
+  --color-outline-variant: #262930;
+  --color-inverse-surface: #F3F5F7;
+  --color-inverse-on-surface: #07080A;
+  --color-scrim: #000000;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-headline: "Archivo", system-ui, sans-serif;
+  --font-title: "Archivo", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #07080A;
+    color: #F3F5F7;
+    font-family: "Lato", system-ui, sans-serif;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F3F5F7;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Native dialog backdrop and subtle entrance */
+dialog.quote-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog.quote-modal[open] {
+  animation: modalEnter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Details accordion marker reset */
+details summary::-webkit-details-marker {
+  display: none;
+}

@@ -1,0 +1,111 @@
+import { useEffect, useState } from 'react';
+import { ContactSection } from './components/ContactSection';
+import { DifferentialsSection } from './components/DifferentialsSection';
+import { FaqSection } from './components/FaqSection';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { PackagesSection } from './components/PackagesSection';
+import { PricingSection } from './components/PricingSection';
+import { QuoteModal } from './components/QuoteModal';
+import { ResultsSection } from './components/ResultsSection';
+import { ServicesSection } from './components/ServicesSection';
+import type { QuoteFormState, VehicleSize } from './data/catalog';
+
+const STORAGE_KEY = 'top-brilho-quote-draft-v1';
+
+const DEFAULT_QUOTE: QuoteFormState = {
+  name: '',
+  car: '',
+  porte: 'Carro Pequeno',
+  estado: 'Uso diário',
+  isEvOrHybrid: false,
+  services: [],
+  notes: '',
+};
+
+function loadSavedQuote(): QuoteFormState {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_QUOTE;
+    const parsed = JSON.parse(raw) as Partial<QuoteFormState>;
+    return {
+      ...DEFAULT_QUOTE,
+      ...parsed,
+      services: Array.isArray(parsed.services) ? parsed.services : [],
+    };
+  } catch {
+    return DEFAULT_QUOTE;
+  }
+}
+
+export default function App() {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [formState, setFormState] = useState<QuoteFormState>(() => loadSavedQuote());
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
+    } catch {
+      // Ignore storage errors inside restricted contexts
+    }
+  }, [formState]);
+
+  const handleOpenQuote = () => {
+    setQuoteOpen(true);
+  };
+
+  const handleSelectService = (serviceName: string) => {
+    setFormState((prev) => ({
+      ...prev,
+      services: [serviceName],
+    }));
+    setQuoteOpen(true);
+  };
+
+  const handleSelectPriceOption = (size: VehicleSize, serviceName: string) => {
+    setFormState((prev) => ({
+      ...prev,
+      porte: size,
+      services: [serviceName],
+    }));
+    setQuoteOpen(true);
+  };
+
+  const handleOpenEvQuote = () => {
+    setFormState((prev) => ({
+      ...prev,
+      isEvOrHybrid: true,
+    }));
+    setQuoteOpen(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-surface text-on-surface flex flex-col">
+      <Header onOpenQuote={handleOpenQuote} />
+
+      <main className="flex-1">
+        <Hero onOpenQuote={handleOpenQuote} />
+        <ServicesSection onSelectService={handleSelectService} />
+        <ResultsSection onSelectService={handleSelectService} />
+        <PricingSection
+          onSelectPriceOption={handleSelectPriceOption}
+          onOpenQuote={handleOpenQuote}
+        />
+        <PackagesSection onSelectService={handleSelectService} />
+        <DifferentialsSection onOpenEvQuote={handleOpenEvQuote} />
+        <FaqSection />
+        <ContactSection onOpenQuote={handleOpenQuote} />
+      </main>
+
+      <Footer />
+
+      <QuoteModal
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        formState={formState}
+        onChange={setFormState}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Top Brilho Lava Jato",
+  "description": "Estética automotiva e lava jato em Fortaleza. Tabela de serviços e preços transparente, galeria de resultados reais e agendamento rápido pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

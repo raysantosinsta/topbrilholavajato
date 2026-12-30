@@ -1,0 +1,558 @@
+export const STUDIO_INFO = {
+  brandName: 'Top Brilho',
+  fullName: 'Top Brilho Lava Jato',
+  tagline: 'Estética Automotiva',
+  city: 'Fortaleza — Ceará',
+  phoneDisplay: '(85) 99644-0152',
+  phoneDigits: '5585996440152',
+  hoursSummary: 'Segunda a sexta: 8h–17h · Sábado: 8h–12h',
+  hoursShort: 'Seg a sex 8h–17h · Sáb 8h–12h',
+} as const;
+
+export const STUDIO_IMAGES = {
+  hero: '/src/assets/images/hero_detailing_studio_1798599354986.jpg',
+  resultWhiteHatch: '/src/assets/images/result_white_hatch_1798599354275.jpg',
+  resultHybridEngine: '/src/assets/images/result_hybrid_engine_1798599354694.jpg',
+  resultRedPickup: '/src/assets/images/result_red_pickup_1798599355808.jpg',
+  resultBlueSedan: '/src/assets/images/result_blue_sedan_1798599355374.jpg',
+  processFoamWash: '/src/assets/images/process_foam_wash_1798599354762.jpg',
+} as const;
+
+export type VehicleSize =
+  | 'Moto'
+  | 'Carro Pequeno'
+  | 'Carro Médio'
+  | 'Carro Grande'
+  | 'Utilitário HR';
+
+export type WashPackageKey = 'express' | 'premium' | 'gold';
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  meta: string;
+  quoteService: string;
+  isFeaturedCta?: boolean;
+}
+
+export interface PriceRow {
+  size: VehicleSize;
+  label: string;
+  examples: string;
+  express: number | null;
+  expressNote?: string;
+  premium: number | null;
+  gold: number | null;
+  goldNote?: string;
+}
+
+export interface PackageLine {
+  number: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  startingPrice: string;
+  ctaLabel: string;
+  quoteService: string;
+  includes: string[];
+  accent?: 'default' | 'gold';
+}
+
+export interface ReviewItem {
+  author: string;
+  role: string;
+  service: string;
+  quote: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  imagePosition?: string;
+  overlayTopLeft?: boolean;
+  quoteService: string;
+}
+
+export interface DifferentialStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface QuoteFormState {
+  name: string;
+  car: string;
+  porte: VehicleSize;
+  estado: 'Uso diário' | '0 km / Seminovo';
+  isEvOrHybrid: boolean;
+  services: string[];
+  notes: string;
+}
+
+export const VEHICLE_SIZES: VehicleSize[] = [
+  'Moto',
+  'Carro Pequeno',
+  'Carro Médio',
+  'Carro Grande',
+  'Utilitário HR',
+];
+
+export const QUOTE_SERVICE_OPTIONS = [
+  { label: 'Lavagem Express', value: 'Lavagem Express' },
+  { label: 'Lavagem Premium', value: 'Lavagem Premium' },
+  { label: 'Lavagem Gold', value: 'Lavagem Gold' },
+  { label: 'Lavagem de Bancos', value: 'Lavagem de Bancos' },
+  { label: 'Polimento Automotivo', value: 'Polimento Automotivo' },
+  { label: 'Ceras Importadas', value: 'Enceramento com Ceras Importadas' },
+  { label: 'Cristalização / Vitrificação', value: 'Cristalização / Vitrificação' },
+  { label: 'Higienização de Ar', value: 'Higienização do Ar-Condicionado' },
+  { label: 'Motor / Chassi', value: 'Limpeza de Motor / Chassi' },
+  { label: 'Couro / Plásticos', value: 'Hidratação de Couro / Plásticos' },
+  { label: 'Quero avaliação', value: 'Não sei, quero uma avaliação' },
+] as const;
+
+export const SERVICES_CATALOG: ServiceItem[] = [
+  {
+    id: 'lavagem-express',
+    title: 'Lavagem Express',
+    description: 'Lavagem externa, aspiração e cera de carnaúba.',
+    meta: 'A partir de R$ 24,99',
+    quoteService: 'Lavagem Express',
+  },
+  {
+    id: 'lavagem-premium',
+    title: 'Lavagem Premium',
+    description: 'Lavagem completa, limpeza interna, cera e chassi.',
+    meta: 'A partir de R$ 74,99',
+    quoteService: 'Lavagem Premium',
+  },
+  {
+    id: 'lavagem-gold',
+    title: 'Lavagem Gold',
+    description: 'Limpeza completa, chassi, motor, cera premium e acabamento profissional.',
+    meta: 'A partir de R$ 79,99',
+    quoteService: 'Lavagem Gold',
+  },
+  {
+    id: 'lavagem-bancos',
+    title: 'Lavagem de Bancos',
+    description: 'Higienização profunda de bancos em tecido, couro e sintético.',
+    meta: 'Higienização',
+    quoteService: 'Lavagem de Bancos',
+  },
+  {
+    id: 'polimento-automotivo',
+    title: 'Polimento Automotivo',
+    description: 'Correção de riscos, brilho intenso e proteção da pintura.',
+    meta: 'Correção',
+    quoteService: 'Polimento Automotivo',
+  },
+  {
+    id: 'enceramento-importado',
+    title: 'Enceramento com Ceras Importadas',
+    description: 'Brilho prolongado, proteção e acabamento premium.',
+    meta: 'Brilho',
+    quoteService: 'Enceramento com Ceras Importadas',
+  },
+  {
+    id: 'cristalizacao',
+    title: 'Cristalização da Pintura',
+    description: 'Proteção de longa duração contra sujeira, sol e chuva.',
+    meta: 'Proteção',
+    quoteService: 'Cristalização / Vitrificação',
+  },
+  {
+    id: 'vitrificacao',
+    title: 'Vitrificação Automotiva',
+    description: 'Proteção avançada, brilho intenso e alta durabilidade.',
+    meta: 'Alta durabilidade',
+    quoteService: 'Cristalização / Vitrificação',
+  },
+  {
+    id: 'higienizacao-ar',
+    title: 'Higienização do Ar-Condicionado',
+    description: 'Limpeza do sistema, elimina odores e bactérias.',
+    meta: 'Saúde interna',
+    quoteService: 'Higienização do Ar-Condicionado',
+  },
+  {
+    id: 'limpeza-motor',
+    title: 'Limpeza de Motor',
+    description: 'Lavagem técnica do motor, mais segurança e conservação.',
+    meta: 'Técnica',
+    quoteService: 'Limpeza de Motor / Chassi',
+  },
+  {
+    id: 'lavagem-chassi',
+    title: 'Lavagem de Chassi',
+    description: 'Limpeza completa, removendo sujeiras e resíduos.',
+    meta: 'Conservação',
+    quoteService: 'Limpeza de Motor / Chassi',
+  },
+  {
+    id: 'hidratacao-couro',
+    title: 'Hidratação de Couro',
+    description: 'Nutrição, maciez e maior durabilidade do couro.',
+    meta: 'Interior',
+    quoteService: 'Hidratação de Couro / Plásticos',
+  },
+  {
+    id: 'revitalizacao-plasticos',
+    title: 'Revitalização de Plásticos',
+    description: 'Limpeza e restauração de plásticos internos e externos.',
+    meta: 'Acabamento',
+    quoteService: 'Hidratação de Couro / Plásticos',
+  },
+  {
+    id: 'pneu-pretinho',
+    title: 'Aplicação de Pneu Pretinho',
+    description: 'Brilho intenso e proteção para os pneus.',
+    meta: 'Rodas',
+    quoteService: 'Lavagem Express',
+  },
+  {
+    id: 'descontaminacao-pintura',
+    title: 'Descontaminação de Pintura',
+    description: 'Remove impurezas e deixa a superfície pronta para proteção.',
+    meta: 'Preparação',
+    quoteService: 'Polimento Automotivo',
+  },
+  {
+    id: 'avaliacao',
+    title: 'Não sabe qual escolher?',
+    description: 'Mande o modelo do seu veículo. A gente indica o serviço ideal.',
+    meta: 'Solicitar avaliação',
+    quoteService: 'Não sei, quero uma avaliação',
+    isFeaturedCta: true,
+  },
+];
+
+export const OFFICIAL_PRICE_TABLE: PriceRow[] = [
+  {
+    size: 'Moto',
+    label: 'Moto',
+    examples: 'Street, scooter e trail',
+    express: 24.99,
+    expressNote: 'Lavagem completa + cera de carnaúba.',
+    premium: null,
+    gold: null,
+  },
+  {
+    size: 'Carro Pequeno',
+    label: 'Carro Pequeno',
+    examples: 'Hatch compacto',
+    express: 39.99,
+    premium: 74.99,
+    gold: 79.99,
+  },
+  {
+    size: 'Carro Médio',
+    label: 'Carro Médio',
+    examples: 'Sedã e hatch médio',
+    express: 49.99,
+    premium: 84.99,
+    gold: 94.99,
+  },
+  {
+    size: 'Carro Grande',
+    label: 'Carro Grande',
+    examples: 'SUV e picape',
+    express: 69.99,
+    premium: 129.99,
+    gold: 139.99,
+  },
+  {
+    size: 'Utilitário HR',
+    label: 'Lavagem HR',
+    examples: 'Utilitário e caminhão leve',
+    express: null,
+    premium: null,
+    gold: 139.99,
+    goldNote: 'Lavagem + aspiração + limpeza interna + cera + chassi + motor.',
+  },
+];
+
+export const PACKAGE_LINES: PackageLine[] = [
+  {
+    number: '01',
+    eyebrow: 'Lavagem Express',
+    title: 'Agilidade no dia a dia',
+    description:
+      'Lavagem externa completa, aspiração interna e aplicação de cera de carnaúba para manter o brilho em dia.',
+    startingPrice: 'A partir de R$ 24,99',
+    ctaLabel: 'Agendar Express',
+    quoteService: 'Lavagem Express',
+    includes: [
+      'Lavagem externa com shampoo neutro',
+      'Aspiração interna completa',
+      'Aplicação de cera de carnaúba',
+      'Acabamento nos pneus e vidros',
+    ],
+  },
+  {
+    number: '02',
+    eyebrow: 'Lavagem Premium',
+    title: 'Completa por dentro e por fora',
+    description:
+      'Lavagem completa, limpeza interna detalhada, aplicação de cera protetora e lavagem de chassi.',
+    startingPrice: 'A partir de R$ 74,99',
+    ctaLabel: 'Agendar Premium',
+    quoteService: 'Lavagem Premium',
+    includes: [
+      'Tudo incluso na Lavagem Express',
+      'Limpeza interna detalhada',
+      'Lavagem de chassi e caixas de roda',
+      'Cera protetora de alto brilho',
+    ],
+  },
+  {
+    number: '03',
+    eyebrow: 'Lavagem Gold',
+    title: 'Chassi, motor e cera premium',
+    description:
+      'Limpeza completa, lavagem de chassi, limpeza técnica de motor, cera premium e acabamento profissional.',
+    startingPrice: 'A partir de R$ 79,99',
+    ctaLabel: 'Agendar Gold',
+    quoteService: 'Lavagem Gold',
+    accent: 'gold',
+    includes: [
+      'Tudo incluso na Lavagem Premium',
+      'Limpeza técnica do cofre do motor',
+      'Cera premium de maior durabilidade',
+      'Acabamento fino em plásticos e rodas',
+    ],
+  },
+  {
+    number: '04',
+    eyebrow: 'Proteção & Estética',
+    title: 'Polimento e vitrificação',
+    description:
+      'Descontaminação, polimento automotivo, cristalização, vitrificação, higienização de bancos, ar-condicionado e hidratação de couro.',
+    startingPrice: 'Sob avaliação',
+    ctaLabel: 'Solicitar avaliação',
+    quoteService: 'Cristalização / Vitrificação',
+    includes: [
+      'Descontaminação e correção de pintura',
+      'Cristalização e vitrificação cerâmica',
+      'Higienização de bancos e ar-condicionado',
+      'Hidratação de couro e plásticos',
+    ],
+  },
+];
+
+export const CLIENT_REVIEWS: ReviewItem[] = [
+  {
+    author: 'Natanael D.',
+    role: 'Cliente verificado',
+    service: 'Lavagem completa',
+    quote:
+      'Melhor experiência que tive na Top Brilho! Atendimento ágil, cuidado nos detalhes e meu carro saiu impecável. Indico sem dúvidas.',
+  },
+  {
+    author: 'João M.',
+    role: 'Cliente verificado',
+    service: 'Lavagem Gold',
+    quote:
+      'Atendimento de excelência e trabalho sensacional. A Lavagem Gold deixou o brilho da pintura impressionante e o motor limpo de verdade.',
+  },
+  {
+    author: 'Geneide S.',
+    role: 'Cliente verificado',
+    service: 'Higienização interna',
+    quote:
+      'Fiz higienização de bancos e ar-condicionado. Acabou com todo odor e os bancos ficaram com aspecto de novos.',
+  },
+  {
+    author: 'Gabriel S.',
+    role: 'Cliente verificado',
+    service: 'Polimento e cristalização',
+    quote:
+      'Deixei meu carro para fazer polimento e cristalização. Voltou com brilho espelhado e proteção na pintura!',
+  },
+];
+
+export const RESULT_GALLERY: GalleryItem[] = [
+  {
+    id: 'acabamento-externo',
+    tag: 'Lavagem Gold',
+    title: 'Acabamento externo e rodas',
+    description: 'Brilho intenso na pintura, caixas de roda limpas e pneu pretinho aplicado.',
+    image: STUDIO_IMAGES.resultWhiteHatch,
+    alt: 'Hatch branco com acabamento espelhado após Lavagem Gold na Top Brilho',
+    imagePosition: 'object-[60%_68%]',
+    overlayTopLeft: true,
+    quoteService: 'Lavagem Gold',
+  },
+  {
+    id: 'limpeza-motor',
+    tag: 'Motor',
+    title: 'Limpeza técnica de motor',
+    description: 'Remoção de poeira e resíduos com segurança, inclusive em veículos híbridos.',
+    image: STUDIO_IMAGES.resultHybridEngine,
+    alt: 'Cofre do motor híbrido limpo e protegido após limpeza técnica de motor',
+    imagePosition: 'object-center',
+    quoteService: 'Limpeza de Motor / Chassi',
+  },
+  {
+    id: 'polimento-picapes',
+    tag: 'Polimento',
+    title: 'Carros grandes e picapes',
+    description: 'Correção de riscos, enceramento importado e revitalização de plásticos.',
+    image: STUDIO_IMAGES.resultRedPickup,
+    alt: 'Picape vermelha com brilho intenso após polimento automotivo',
+    imagePosition: 'object-center',
+    quoteService: 'Polimento Automotivo',
+  },
+  {
+    id: 'vitrificacao',
+    tag: 'Vitrificação',
+    title: 'Cristalização e vitrificação',
+    description: 'Proteção duradoura contra sol, chuva e sujeira com reflexo profundo.',
+    image: STUDIO_IMAGES.resultBlueSedan,
+    alt: 'Hatch esportivo azul com pintura vitrificada e reflexo profundo',
+    imagePosition: 'object-center',
+    quoteService: 'Cristalização / Vitrificação',
+  },
+];
+
+export const DIFFERENTIAL_STEPS: DifferentialStep[] = [
+  {
+    number: '01',
+    title: 'Qualidade garantida',
+    description: 'Inspeção de cada detalhe da lataria, rodas e interior.',
+  },
+  {
+    number: '02',
+    title: 'Agilidade no atendimento',
+    description: 'Processo organizado para cumprir o prazo combinado.',
+  },
+  {
+    number: '03',
+    title: 'Produtos premium',
+    description: 'Ceras importadas, shampoos neutros e vitrificadores.',
+  },
+  {
+    number: '04',
+    title: 'Profissionais qualificados',
+    description: 'Equipe preparada para motos, carros e utilitários HR.',
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-diferenca',
+    question: 'Qual a diferença entre Lavagem Express, Premium e Gold?',
+    answer:
+      'A Express inclui lavagem externa, aspiração e cera de carnaúba. A Premium soma limpeza interna detalhada e lavagem de chassi. A Gold é a mais completa: inclui chassi, limpeza técnica de motor, cera premium e acabamento profissional.',
+  },
+  {
+    id: 'faq-agendar',
+    question: 'Como faço para agendar ou pedir orçamento?',
+    answer:
+      'Clique em "Agendar" aqui no site ou fale direto pelo WhatsApp (85) 99644-0152 informando o modelo do veículo e o serviço desejado.',
+  },
+  {
+    id: 'faq-motos-hr',
+    question: 'Vocês atendem motos e utilitários HR?',
+    answer:
+      'Sim! Temos Lavagem Express para Moto (R$ 24,99 com cera de carnaúba) e Lavagem Gold específica para HR (R$ 139,99 com aspiração, limpeza interna, cera, chassi e motor).',
+  },
+  {
+    id: 'faq-cristalizacao-vitrificacao',
+    question: 'Qual a diferença entre Cristalização e Vitrificação?',
+    answer:
+      'A cristalização protege a pintura contra sujeira, sol e chuva com brilho renovado. A vitrificação oferece uma camada cerâmica de proteção ainda mais avançada, brilho intenso e alta durabilidade.',
+  },
+  {
+    id: 'faq-motor-hibrido',
+    question: 'A limpeza de motor é segura para carros modernos e híbridos?',
+    answer:
+      'Sim. Realizamos lavagem técnica com proteção de módulos e conexões sensíveis, utilizando produtos específicos para conservar plásticos, mangueiras e metais.',
+  },
+  {
+    id: 'faq-higienizacao',
+    question: 'Vocês fazem higienização de bancos e ar-condicionado?',
+    answer:
+      'Sim. Fazemos lavagem profunda de bancos em tecido, couro e sintético, hidratação de couro e higienização completa do sistema de ar-condicionado para eliminar odores e bactérias.',
+  },
+];
+
+export function formatBRL(value: number): string {
+  return value.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 2,
+  });
+}
+
+export function getTablePrice(size: VehicleSize, serviceName: string): number | null {
+  const row = OFFICIAL_PRICE_TABLE.find((r) => r.size === size);
+  if (!row) return null;
+  if (serviceName === 'Lavagem Express') return row.express;
+  if (serviceName === 'Lavagem Premium') return row.premium;
+  if (serviceName === 'Lavagem Gold') return row.gold;
+  return null;
+}
+
+export function calculateEstimatedTotal(state: QuoteFormState): {
+  subtotal: number | null;
+  hasCustomServices: boolean;
+  pricedServices: { label: string; value: number }[];
+} {
+  const pricedServices: { label: string; value: number }[] = [];
+  let hasCustomServices = false;
+
+  for (const service of state.services) {
+    const price = getTablePrice(state.porte, service);
+    if (price !== null) {
+      pricedServices.push({ label: service, value: price });
+    } else {
+      hasCustomServices = true;
+    }
+  }
+
+  if (pricedServices.length === 0) {
+    return { subtotal: null, hasCustomServices, pricedServices };
+  }
+
+  const subtotal = pricedServices.reduce((acc, item) => acc + item.value, 0);
+  return { subtotal, hasCustomServices, pricedServices };
+}
+
+export function buildWhatsAppMessage(state: QuoteFormState): string {
+  const lines = ['Olá! Gostaria de um orçamento na Top Brilho Lava Jato:'];
+  if (state.name.trim()) lines.push(`Nome: ${state.name.trim()}`);
+  if (state.car.trim()) lines.push(`Veículo: ${state.car.trim()}`);
+  lines.push(`Porte: ${state.porte}`);
+  lines.push(`Tipo: ${state.estado}`);
+  if (state.isEvOrHybrid) lines.push('Elétrico/Híbrido: Sim');
+  if (state.services.length > 0) {
+    lines.push(`Serviços: ${state.services.join(', ')}`);
+  }
+
+  const estimate = calculateEstimatedTotal(state);
+  if (estimate.subtotal !== null) {
+    const suffix = estimate.hasCustomServices ? ' (+ itens sob avaliação)' : '';
+    lines.push(`Valor estimado da tabela: ${formatBRL(estimate.subtotal)}${suffix}`);
+  }
+
+  if (state.notes.trim()) lines.push(`Obs.: ${state.notes.trim()}`);
+  return lines.join('\n');
+}
+
+export function buildWhatsAppUrl(message?: string): string {
+  const base = `https://wa.me/${STUDIO_INFO.phoneDigits}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message)}`;
+}
