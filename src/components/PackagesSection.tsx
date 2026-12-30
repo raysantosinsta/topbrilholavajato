@@ -9,7 +9,7 @@ export function PackagesSection({ onSelectService }: PackagesSectionProps) {
   return (
     <section
       id="linhas"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
         <div className="lg:col-span-7 flex flex-col gap-3">
@@ -22,7 +22,7 @@ export function PackagesSection({ onSelectService }: PackagesSectionProps) {
             style={{ textWrap: 'balance' }}
           >
             Da lavagem rápida à{' '}
-            <span className="text-on-surface-variant">proteção total.</span>
+            <span className="text-metallic">proteção total.</span>
           </h2>
         </div>
 
@@ -40,7 +40,7 @@ export function PackagesSection({ onSelectService }: PackagesSectionProps) {
           return (
             <article
               key={pkg.number}
-              className={`rounded-md p-6 flex flex-col justify-between gap-6 border transition-colors duration-150 ${
+              className={`rounded-md p-5 sm:p-6 flex flex-col justify-between gap-6 border transition-all duration-200 hover:-translate-y-0.5 ${
                 isGold
                   ? 'bg-surface-container border-tertiary/45 hover:border-tertiary/80'
                   : 'bg-surface-container-low border-outline-variant hover:border-outline'

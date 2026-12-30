@@ -9,7 +9,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="servicos"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
         <div className="lg:col-span-7 flex flex-col gap-3">
@@ -41,7 +41,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               key={service.id}
               type="button"
               onClick={() => onSelectService(service.quoteService)}
-              className={`text-left group rounded-md p-6 flex flex-col justify-between gap-4 border transition-colors duration-150 cursor-pointer ${
+              className={`text-left group rounded-md p-5 sm:p-6 flex flex-col justify-between gap-4 border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                 isCta
                   ? 'bg-surface-container border-outline hover:bg-surface-container-high hover:border-primary'
                   : 'bg-surface-container-low border-outline-variant hover:bg-surface-container hover:border-outline'

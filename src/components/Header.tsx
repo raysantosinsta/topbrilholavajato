@@ -29,7 +29,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Company logo */}
         <a
           href="#topo"
@@ -39,7 +39,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
           <img
             src={STUDIO_IMAGES.logo}
             alt={STUDIO_INFO.fullName}
-            className="h-10 w-auto rounded-sm object-contain"
+            className="h-8 sm:h-10 w-auto rounded-sm object-contain"
           />
         </a>
 

@@ -34,7 +34,7 @@ export function PricingSection({
   return (
     <section
       id="precos"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div className="max-w-2xl flex flex-col gap-3">
@@ -82,8 +82,81 @@ export function PricingSection({
         </div>
       </div>
 
-      {/* Pricing Matrix Table */}
-      <div className="w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
+      {/* Mobile Pricing Cards (no horizontal scroll needed) */}
+      <div className="md:hidden flex flex-col gap-4">
+        {visibleRows.map((row) => (
+          <article
+            key={row.size}
+            className="bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-4"
+          >
+            <div className="pb-3 border-b border-outline-variant">
+              <h3 className="font-headline text-base font-bold text-on-surface">
+                {row.label}
+              </h3>
+              <p className="text-xs text-on-surface-variant mt-0.5">{row.examples}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {row.express !== null && (
+                <button
+                  type="button"
+                  onClick={() => onSelectPriceOption(row.size, 'Lavagem Express')}
+                  className="flex items-center justify-between sm:flex-col sm:items-start gap-1 bg-surface-container border border-outline-variant hover:border-outline rounded-sm px-4 py-3 text-left transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface-variant">
+                    <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Express</span>
+                  </span>
+                  <span className="font-headline text-base font-bold text-primary tabular-nums">
+                    {formatBRL(row.express)}
+                  </span>
+                </button>
+              )}
+
+              {row.premium !== null && (
+                <button
+                  type="button"
+                  onClick={() => onSelectPriceOption(row.size, 'Lavagem Premium')}
+                  className="flex items-center justify-between sm:flex-col sm:items-start gap-1 bg-surface-container border border-outline-variant hover:border-outline rounded-sm px-4 py-3 text-left transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface-variant">
+                    <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Premium</span>
+                  </span>
+                  <span className="font-headline text-base font-bold text-primary tabular-nums">
+                    {formatBRL(row.premium)}
+                  </span>
+                </button>
+              )}
+
+              {row.gold !== null && (
+                <button
+                  type="button"
+                  onClick={() => onSelectPriceOption(row.size, 'Lavagem Gold')}
+                  className="flex items-center justify-between sm:flex-col sm:items-start gap-1 bg-surface-container border border-tertiary/40 hover:border-tertiary rounded-sm px-4 py-3 text-left transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-label text-xs text-tertiary">
+                    <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Gold</span>
+                  </span>
+                  <span className="font-headline text-base font-bold text-tertiary tabular-nums">
+                    {formatBRL(row.gold)}
+                  </span>
+                </button>
+              )}
+            </div>
+
+            {(row.expressNote || row.goldNote) && (
+              <p className="text-xs text-on-surface-variant leading-relaxed">
+                {row.expressNote ?? row.goldNote}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+
+      {/* Desktop/Tablet Pricing Matrix Table */}
+      <div className="hidden md:block w-full overflow-x-auto bg-surface-container-low border border-outline-variant rounded-md">
         <table className="w-full text-left border-collapse min-w-[680px]">
           <thead>
             <tr className="border-b border-outline-variant bg-surface-container">

@@ -10,7 +10,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
   return (
     <section
       id="diferenciais"
-      className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
         <div className="lg:col-span-7 flex flex-col gap-3">
@@ -23,7 +23,7 @@ export function DifferentialsSection({ onOpenEvQuote }: DifferentialsSectionProp
             style={{ textWrap: 'balance' }}
           >
             Cuidado técnico em{' '}
-            <span className="text-on-surface-variant">cada etapa.</span>
+            <span className="text-metallic">cada etapa.</span>
           </h2>
         </div>
 

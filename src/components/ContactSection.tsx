@@ -33,7 +33,7 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
     <>
       <section
         id="contato"
-        className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 border-b border-outline-variant"
+        className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 border-b border-outline-variant"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-8">
@@ -184,7 +184,7 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
       </section>
 
       {/* Final Conversion CTA Band */}
-      <section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20">
+      <section className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20">
         <div className="flex flex-col gap-6 max-w-3xl">
           <div className="flex items-center gap-3 text-xs font-label tracking-wide text-on-surface-variant">
             <span className="w-5 h-px bg-on-surface-variant/70 shrink-0" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
             style={{ textWrap: 'balance' }}
           >
             Seu carro com brilho de{' '}
-            <span className="text-on-surface-variant">zero km hoje mesmo.</span>
+            <span className="text-metallic">zero km hoje mesmo.</span>
           </h2>
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
