@@ -1,4 +1,8 @@
 import logoImg from '../assets/images/logo.jpg';
+import resultImg1 from '../assets/images/image1.png';
+import resultImg2 from '../assets/images/image2.png';
+import resultImg3 from '../assets/images/imagem3.png';
+import resultImg4 from '../assets/images/imagem4.png';
 import video1Src from '../assets/video/video1.mp4';
 import video2Src from '../assets/video/video2.mp4';
 import video3Src from '../assets/video/video3.mp4';
@@ -11,6 +15,8 @@ export const STUDIO_INFO = {
   city: 'Montese, Fortaleza — CE',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Rua+Tenente+Moacir+Matos,+815,+Montese,+Fortaleza+-+CE',
+  instagramUrl: 'https://www.instagram.com/topbrilho15?gwpx=OXAwNG4yNGF0ZHpl',
+  instagramHandle: '@topbrilho15',
   phoneDisplay: '(85) 99678-5956',
   phoneDigits: '5585996785956',
   secondaryPhoneDisplay: '(85) 98530-1365',
@@ -22,10 +28,10 @@ export const STUDIO_INFO = {
 export const STUDIO_IMAGES = {
   logo: logoImg,
   hero: '/src/assets/images/hero_detailing_studio_1798599354986.jpg',
-  resultWhiteHatch: '/src/assets/images/result_white_hatch_1798599354275.jpg',
-  resultHybridEngine: '/src/assets/images/result_hybrid_engine_1798599354694.jpg',
-  resultRedPickup: '/src/assets/images/result_red_pickup_1798599355808.jpg',
-  resultBlueSedan: '/src/assets/images/result_blue_sedan_1798599355374.jpg',
+  resultWhiteHatch: resultImg1,
+  resultHybridEngine: resultImg2,
+  resultRedPickup: resultImg3,
+  resultBlueSedan: resultImg4,
   processFoamWash: '/src/assets/images/process_foam_wash_1798599354762.jpg',
 } as const;
 

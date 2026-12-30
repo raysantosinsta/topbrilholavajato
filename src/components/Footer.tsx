@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import { Instagram, MessageCircle } from 'lucide-react';
 import { STUDIO_IMAGES, STUDIO_INFO, buildWhatsAppUrl } from '../data/catalog';
 
 export function Footer() {
@@ -122,6 +122,15 @@ export function Footer() {
             >
               {STUDIO_INFO.secondaryPhoneDisplay}
             </a>
+            <a
+              href={STUDIO_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-on-surface-variant hover:text-on-surface hover:underline underline-offset-4 self-start pt-0.5"
+            >
+              <Instagram className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{STUDIO_INFO.instagramHandle}</span>
+            </a>
             <span className="font-label text-xs text-on-surface-variant pt-1">
               {STUDIO_INFO.hoursShort}
             </span>
@@ -140,16 +149,27 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Shortcut */}
-      <a
-        href={buildWhatsAppUrl('Olá! Gostaria de falar com a Top Brilho Lava Jato.')}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Conversar no WhatsApp"
-        className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-150"
-      >
-        <MessageCircle className="w-6 h-6" aria-hidden="true" />
-      </a>
+      {/* Floating Social Shortcuts (Instagram + WhatsApp) */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <a
+          href={STUDIO_INFO.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Seguir no Instagram"
+          className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform duration-150"
+        >
+          <Instagram className="w-6 h-6" aria-hidden="true" />
+        </a>
+        <a
+          href={buildWhatsAppUrl('Olá! Gostaria de falar com a Top Brilho Lava Jato.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Conversar no WhatsApp"
+          className="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg hover:bg-secondary-container hover:text-on-secondary-container hover:scale-105 transition-all duration-150"
+        >
+          <MessageCircle className="w-6 h-6" aria-hidden="true" />
+        </a>
+      </div>
     </>
   );
 }
