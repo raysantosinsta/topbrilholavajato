@@ -272,3 +272,19 @@ details summary::-webkit-details-marker {
     inset 0 1px 0 rgba(255, 185, 95, 0.24),
     0 18px 42px -12px rgba(255, 185, 95, 0.12);
 }
+
+/* Unified red & blue brand gradient used across background, header, and footer */
+.bg-brand-gradient {
+  background-color: #07090f;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(215, 14, 14, 0.34), transparent 48%),
+    radial-gradient(circle at 88% 24%, rgba(37, 99, 235, 0.28), transparent 48%),
+    radial-gradient(circle at 78% 82%, rgba(205, 12, 12, 0.28), transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(37, 99, 235, 0.22), transparent 50%),
+    linear-gradient(
+      135deg,
+      rgba(185, 12, 12, 0.32) 0%,
+      rgba(7, 9, 15, 0.9) 50%,
+      rgba(30, 64, 175, 0.26) 100%
+    );
+}

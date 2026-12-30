@@ -84,16 +84,7 @@ export default function App() {
   return (
     <div className="min-h-screen text-on-surface flex flex-col relative isolate">
       <div
-        className="pointer-events-none fixed inset-0 -z-10 bg-[#07090f]"
-        style={{
-          backgroundImage: [
-            'radial-gradient(circle at 12% 18%, rgba(220, 38, 38, 0.24), transparent 46%)',
-            'radial-gradient(circle at 88% 24%, rgba(37, 99, 235, 0.28), transparent 48%)',
-            'radial-gradient(circle at 78% 82%, rgba(220, 38, 38, 0.18), transparent 48%)',
-            'radial-gradient(circle at 18% 84%, rgba(37, 99, 235, 0.22), transparent 50%)',
-            'linear-gradient(135deg, rgba(153, 27, 27, 0.22) 0%, rgba(7, 9, 15, 0.92) 50%, rgba(30, 64, 175, 0.26) 100%)',
-          ].join(', '),
-        }}
+        className="pointer-events-none fixed inset-0 -z-10 bg-brand-gradient"
         aria-hidden="true"
       />
       <Header onOpenQuote={handleOpenQuote} />

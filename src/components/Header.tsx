@@ -28,7 +28,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+    <header className="sticky top-0 z-40 bg-brand-gradient backdrop-blur-md border-b border-outline-variant">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Company logo */}
         <a
@@ -90,7 +90,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden border-t border-outline-variant bg-surface-container-low px-4 py-4"
+          className="lg:hidden border-t border-outline-variant bg-brand-gradient px-4 py-4"
         >
           <nav className="flex flex-col gap-1" aria-label="Menu móvel">
             {NAV_LINKS.map((link) => (

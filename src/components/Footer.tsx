@@ -4,7 +4,7 @@ import { STUDIO_IMAGES, STUDIO_INFO, buildWhatsAppUrl } from '../data/catalog';
 export function Footer() {
   return (
     <>
-      <footer className="border-t border-outline-variant bg-surface-container-lowest">
+      <footer className="border-t border-outline-variant bg-brand-gradient">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-4 flex flex-col gap-3">
             <a
