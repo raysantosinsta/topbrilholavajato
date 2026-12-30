@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { STUDIO_INFO } from '../data/catalog';
+import { STUDIO_IMAGES, STUDIO_INFO } from '../data/catalog';
 
 interface HeaderProps {
   onOpenQuote: () => void;
@@ -30,12 +30,17 @@ export function Header({ onOpenQuote }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Company logo */}
         <a
           href="#topo"
-          className="font-headline text-lg font-extrabold tracking-tight text-on-surface whitespace-nowrap shrink-0"
+          className="flex items-center gap-2.5 shrink-0"
+          aria-label={STUDIO_INFO.fullName}
         >
-          {STUDIO_INFO.brandName}
+          <img
+            src={STUDIO_IMAGES.logo}
+            alt={STUDIO_INFO.fullName}
+            className="h-10 w-auto rounded-sm object-contain"
+          />
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}

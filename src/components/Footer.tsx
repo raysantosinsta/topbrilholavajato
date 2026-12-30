@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react';
-import { STUDIO_INFO, buildWhatsAppUrl } from '../data/catalog';
+import { STUDIO_IMAGES, STUDIO_INFO, buildWhatsAppUrl } from '../data/catalog';
 
 export function Footer() {
   return (
@@ -9,9 +9,14 @@ export function Footer() {
           <div className="md:col-span-4 flex flex-col gap-3">
             <a
               href="#topo"
-              className="font-headline text-lg font-extrabold tracking-tight text-on-surface self-start"
+              className="self-start"
+              aria-label={STUDIO_INFO.fullName}
             >
-              {STUDIO_INFO.brandName}
+              <img
+                src={STUDIO_IMAGES.logo}
+                alt={STUDIO_INFO.fullName}
+                className="h-12 w-auto rounded-sm object-contain"
+              />
             </a>
             <p className="text-sm text-on-surface-variant max-w-xs leading-relaxed">
               Lava jato e estética automotiva completa com produtos premium e alto padrão
@@ -72,6 +77,12 @@ export function Footer() {
               Resultados
             </a>
             <a
+              href="#videos"
+              className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Vídeos
+            </a>
+            <a
               href="#diferenciais"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
@@ -88,6 +99,9 @@ export function Footer() {
           <div className="md:col-span-3 flex flex-col gap-2">
             <span className="font-label text-xs text-on-surface-variant mb-1">
               Contato
+            </span>
+            <span className="text-sm text-on-surface">
+              {STUDIO_INFO.address}
             </span>
             <span className="text-sm text-on-surface-variant">
               {STUDIO_INFO.city}

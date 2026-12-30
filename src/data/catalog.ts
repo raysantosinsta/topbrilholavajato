@@ -1,15 +1,19 @@
+import logoImg from '../assets/images/logo.jpg';
+
 export const STUDIO_INFO = {
   brandName: 'Top Brilho',
   fullName: 'Top Brilho Lava Jato',
   tagline: 'Estética Automotiva',
-  city: 'Fortaleza — Ceará',
-  phoneDisplay: '(85) 99644-0152',
-  phoneDigits: '5585996440152',
-  hoursSummary: 'Segunda a sexta: 8h–17h · Sábado: 8h–12h',
-  hoursShort: 'Seg a sex 8h–17h · Sáb 8h–12h',
+  address: 'Rua Tenente Moacir Matos, 815 — Montese',
+  city: 'Montese, Fortaleza — CE',
+  phoneDisplay: '(85) 99678-5956',
+  phoneDigits: '5585996785956',
+  hoursSummary: 'Segunda a sábado: 7h às 17h30 · Domingos e feriados: 7h às 12h',
+  hoursShort: 'Seg a sáb 7h–17h30 · Dom e feriados 7h–12h',
 } as const;
 
 export const STUDIO_IMAGES = {
+  logo: logoImg,
   hero: '/src/assets/images/hero_detailing_studio_1798599354986.jpg',
   resultWhiteHatch: '/src/assets/images/result_white_hatch_1798599354275.jpg',
   resultHybridEngine: '/src/assets/images/result_hybrid_engine_1798599354694.jpg',
@@ -76,6 +80,16 @@ export interface GalleryItem {
   imagePosition?: string;
   overlayTopLeft?: boolean;
   quoteService: string;
+}
+
+export interface VideoProofItem {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  /** Caminho ou URL do vídeo (.mp4). Deixe vazio enquanto o vídeo não for adicionado. */
+  videoSrc: string;
+  posterSrc?: string;
 }
 
 export interface DifferentialStep {
@@ -353,18 +367,18 @@ export const PACKAGE_LINES: PackageLine[] = [
 
 export const CLIENT_REVIEWS: ReviewItem[] = [
   {
-    author: 'Natanael D.',
+    author: 'Rafael C.',
     role: 'Cliente verificado',
     service: 'Lavagem completa',
     quote:
-      'Melhor experiência que tive na Top Brilho! Atendimento ágil, cuidado nos detalhes e meu carro saiu impecável. Indico sem dúvidas.',
+      'Excelente atendimento desde a chegada. O carro ficou limpo por dentro e por fora, com atenção especial nas rodas e nos vidros.',
   },
   {
-    author: 'João M.',
+    author: 'Lucas F.',
     role: 'Cliente verificado',
     service: 'Lavagem Gold',
     quote:
-      'Atendimento de excelência e trabalho sensacional. A Lavagem Gold deixou o brilho da pintura impressionante e o motor limpo de verdade.',
+      'Serviço muito caprichado! Fiz a Lavagem Gold e o resultado na pintura e no cofre do motor superou as expectativas. Recomendo.',
   },
   {
     author: 'Geneide S.',
@@ -426,6 +440,30 @@ export const RESULT_GALLERY: GalleryItem[] = [
   },
 ];
 
+export const VIDEO_PROOFS: VideoProofItem[] = [
+  {
+    id: 'video-lavagem-gold',
+    tag: 'Lavagem Gold',
+    title: 'Antes e depois completo',
+    description: 'Bastidores da lavagem detalhada, chassi, motor e acabamento final.',
+    videoSrc: '',
+  },
+  {
+    id: 'video-polimento',
+    tag: 'Polimento & Brilho',
+    title: 'Correção e vitrificação',
+    description: 'Resultado real da pintura sob iluminação de inspeção.',
+    videoSrc: '',
+  },
+  {
+    id: 'video-higienizacao',
+    tag: 'Higienização',
+    title: 'Interior renovado',
+    description: 'Limpeza profunda de bancos, couro e sistema de ar-condicionado.',
+    videoSrc: '',
+  },
+];
+
 export const DIFFERENTIAL_STEPS: DifferentialStep[] = [
   {
     number: '01',
@@ -460,7 +498,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-agendar',
     question: 'Como faço para agendar ou pedir orçamento?',
     answer:
-      'Clique em "Agendar" aqui no site ou fale direto pelo WhatsApp (85) 99644-0152 informando o modelo do veículo e o serviço desejado.',
+      `Clique em "Agendar" aqui no site ou fale direto pelo WhatsApp ${STUDIO_INFO.phoneDisplay} informando o modelo do veículo e o serviço desejado.`,
   },
   {
     id: 'faq-motos-hr',

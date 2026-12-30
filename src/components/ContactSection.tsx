@@ -60,10 +60,13 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
                 <MapPin className="w-5 h-5 text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
                   <span className="font-label text-xs text-on-surface-variant">
-                    Localização
+                    Endereço
                   </span>
-                  <span className="text-sm text-on-surface">
-                    {STUDIO_INFO.city} (consulte o endereço exato pelo WhatsApp)
+                  <span className="text-sm text-on-surface font-medium">
+                    {STUDIO_INFO.address}
+                  </span>
+                  <span className="text-xs text-on-surface-variant">
+                    {STUDIO_INFO.city}
                   </span>
                 </div>
               </div>
@@ -123,7 +126,7 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
               </button>
 
               <a
-                href={buildWhatsAppUrl('Olá! Gostaria de saber o endereço e disponibilidade na Top Brilho Lava Jato.')}
+                href={buildWhatsAppUrl('Olá! Gostaria de verificar a disponibilidade de atendimento na Top Brilho Lava Jato.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-surface-container-low border border-outline-variant text-on-surface px-5 py-3 rounded-sm font-headline text-xs font-bold uppercase tracking-wider hover:bg-surface-container-high hover:border-outline transition-colors duration-150"
@@ -161,8 +164,8 @@ export function ContactSection({ onOpenQuote }: ContactSectionProps) {
                     <span>Atendimento confirmado</span>
                   </div>
                   <p className="text-sm text-on-surface leading-relaxed">
-                    {STUDIO_INFO.fullName} — {STUDIO_INFO.city}. Agendamentos e envio de
-                    localização exata via WhatsApp{' '}
+                    {STUDIO_INFO.fullName} — {STUDIO_INFO.address} ({STUDIO_INFO.city}).
+                    Agendamentos via WhatsApp{' '}
                     <span className="tabular-nums font-medium">{STUDIO_INFO.phoneDisplay}</span>.
                   </p>
                   <div className="text-xs font-label text-on-surface-variant pt-2 border-t border-outline-variant flex flex-wrap justify-between gap-2">

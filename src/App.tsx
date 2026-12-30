@@ -10,6 +10,7 @@ import { PricingSection } from './components/PricingSection';
 import { QuoteModal } from './components/QuoteModal';
 import { ResultsSection } from './components/ResultsSection';
 import { ServicesSection } from './components/ServicesSection';
+import { VideoProofSection } from './components/VideoProofSection';
 import type { QuoteFormState, VehicleSize } from './data/catalog';
 
 const STORAGE_KEY = 'top-brilho-quote-draft-v1';
@@ -88,6 +89,7 @@ export default function App() {
         <Hero onOpenQuote={handleOpenQuote} />
         <ServicesSection onSelectService={handleSelectService} />
         <ResultsSection onSelectService={handleSelectService} />
+        <VideoProofSection />
         <PricingSection
           onSelectPriceOption={handleSelectPriceOption}
           onOpenQuote={handleOpenQuote}
