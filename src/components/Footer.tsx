@@ -115,14 +115,6 @@ export function Footer() {
               {STUDIO_INFO.phoneDisplay}
             </a>
             <a
-              href={`https://wa.me/${STUDIO_INFO.secondaryPhoneDigits}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-on-surface tabular-nums hover:underline underline-offset-4 self-start"
-            >
-              {STUDIO_INFO.secondaryPhoneDisplay}
-            </a>
-            <a
               href={STUDIO_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"

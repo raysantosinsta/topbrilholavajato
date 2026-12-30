@@ -19,8 +19,6 @@ export const STUDIO_INFO = {
   instagramHandle: '@topbrilho15',
   phoneDisplay: '(85) 98530-1365',
   phoneDigits: '5585985301365',
-  secondaryPhoneDisplay: '(85) 99678-5956',
-  secondaryPhoneDigits: '5585996785956',
   hoursSummary: 'Segunda a sábado: 7h às 17h30 · Domingos e feriados: 7h às 12h',
   hoursShort: 'Seg a sáb 7h–17h30 · Dom e feriados 7h–12h',
 } as const;
