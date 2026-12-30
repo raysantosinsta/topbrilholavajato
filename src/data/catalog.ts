@@ -17,10 +17,10 @@ export const STUDIO_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Rua+Tenente+Moacir+Matos,+815,+Montese,+Fortaleza+-+CE',
   instagramUrl: 'https://www.instagram.com/topbrilho15?gwpx=OXAwNG4yNGF0ZHpl',
   instagramHandle: '@topbrilho15',
-  phoneDisplay: '(85)998530-1365',
+  phoneDisplay: '(85) 98530-1365',
   phoneDigits: '5585985301365',
-  secondaryPhoneDisplay: '(85) 98530-1365',
-  secondaryPhoneDigits: '5585985301365',
+  secondaryPhoneDisplay: '(85) 99678-5956',
+  secondaryPhoneDigits: '5585996785956',
   hoursSummary: 'Segunda a sábado: 7h às 17h30 · Domingos e feriados: 7h às 12h',
   hoursShort: 'Seg a sáb 7h–17h30 · Dom e feriados 7h–12h',
 } as const;
